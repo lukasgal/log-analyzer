@@ -76,7 +76,10 @@ If `regex==2022.1.18` fails to build on Python 3.11 (MSVC missing), either insta
 
 ## Running
 
-- Run the GUI: `python LogAnalyzer.py`
+- Run the GUI: `python src/LogAnalyzer.py`
+- Or use convenience scripts on Windows:
+  - PowerShell: `./run.ps1`
+  - CMD: `run.bat`
 - Open files via the “Open…” button or drag and drop (if supported).
 
 ## Shortcuts
@@ -95,20 +98,24 @@ Builds a directed graph of “thread waiting for thread” from the latest known
 PyInstaller example:
 
 ```
-pyinstaller --onefile --windowed LogAnalyzer.py
+pyinstaller --onefile --windowed src/LogAnalyzer.py
 ```
 
 If drag‑and‑drop fails in a frozen build, ensure `tkinterdnd2` resources are included (PyInstaller generally captures pure‑Python packages automatically).
 
+Windows helper scripts:
+- PowerShell: `./build-exe.ps1` (installs PyInstaller into venv if needed)
+- CMD: `build-exe.bat`
+
 ## Project Structure (selected)
 
-- `LogAnalyzer.py` – main GUI, filtering/search/grouping, glue code.
-- `Parser.py` – file parsing using configured regex patterns and date formats.
-- `Config.py` – loads `config.cfg` and provides accessors.
-- `CustomTreeView.py`, `TreeDialog.py`, `Tooltip.py` – UI components.
-- `ThreadDump.py`, `ThreadDependencyViewer.py` – thread views and dependency graph.
-- `DateUtils.py` – timestamp helpers.
-- `requirements.txt` – Python dependencies.
+- `src/LogAnalyzer.py` - main GUI, filtering/search/grouping, glue code.
+- `src/Parser.py` - file parsing using configured regex patterns and date formats.
+- `src/Config.py` - loads `config.cfg` and provides accessors.
+- `src/CustomTreeView.py`, `src/TreeDialog.py`, `src/Tooltip.py` - UI components.
+- `src/ThreadDump.py`, `src/ThreadDependencyViewer.py` - thread views and dependency graph.
+- `src/DateUtils.py` - timestamp helpers.
+- `requirements.txt` - Python dependencies.
 
 ## Troubleshooting
 
