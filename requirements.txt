@@ -1,0 +1,7 @@
+keyboard==0.13.5
+regex==2022.1.18
+tkinterdnd2==0.4.3
+jproperties==2.1.2
+pyperclip
+networkx
+gravis
